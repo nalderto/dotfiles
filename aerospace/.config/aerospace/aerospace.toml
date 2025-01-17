@@ -82,3 +82,8 @@ esc = 'mode main'
 8 = 'secondary'
 9 = 'secondary'
 10 = 'secondary'
+
+[[on-window-detected]]
+    if.window-title-regex-substring = 'Picture-in-Picture'
+    check-further-callbacks = true
+    run = 'layout floating'
