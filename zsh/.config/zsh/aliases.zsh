@@ -30,7 +30,7 @@ alias pacr='sudo pacman -Rnsu'            # remove package with unused dependenc
 alias yayi='yay -S'       # install
 alias yays='yay -Ss'      # search
 alias yayu='yay -Syu'     # update
-alias yayrr='yay -Rnsu'   # remove package with unused dependencies
+alias yayr='yay -Rnsu'   # remove package with unused dependencies
 
 # dnf
 alias dnfi='sudo dnf install'
