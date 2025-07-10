@@ -263,5 +263,7 @@ bar {
 #
 # Hide title bar
 default_border none
+titlebar_border_thickness 0                                                     
+titlebar_padding 0
 
 include /etc/sway/config.d/*
