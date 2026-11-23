@@ -21,6 +21,9 @@ source $ZDOTDIR/plugins/p10k/powerlevel10k.zsh-theme
 # Tab complete hidden files
 setopt globdots
 
+# Force Emacs keybindings (disable vi mode) before custom bindkeys
+bindkey -e
+
 # Autocomplete
 source $ZDOTDIR/plugins/autocomplete/zsh-autocomplete.plugin.zsh
 # Make Tab go straight to the menu and cycle there
