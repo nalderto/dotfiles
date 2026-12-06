@@ -21,9 +21,6 @@ source $ZDOTDIR/plugins/p10k/powerlevel10k.zsh-theme
 # Tab complete hidden files
 setopt globdots
 
-# Force Emacs keybindings (disable vi mode) before custom bindkeys
-bindkey -e
-
 # Autocomplete
 source $ZDOTDIR/plugins/autocomplete/zsh-autocomplete.plugin.zsh
 # Make Tab go straight to the menu and cycle there
@@ -60,7 +57,6 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_FIND_NO_DUPS
 setopt HIST_SAVE_NO_DUPS
 
-
 # Text Navigation
 ## Allow Backspace to Previous Line
 bindkey '^?' backward-delete-char
@@ -70,7 +66,7 @@ bindkey "^[[H" beginning-of-line # xterm
 bindkey "^[[1~" beginning-of-line # tmux
 
 ## End Key Goes to End of Line
-bindkey "^[[F" end-of-line # xterm 
+bindkey "^[[F" end-of-line # xterm
 bindkey "^[[4~" end-of-line # tmux
 
 ## Delete Key Delete Character in Front of Cursor
@@ -86,3 +82,6 @@ else
   bindkey "^[[1;5C" forward-word
   bindkey "^[[1;5D" backward-word
 fi
+
+# Force Emacs keybindings (disable vi mode) before custom bindkeys
+bindkey -e
