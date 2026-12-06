@@ -66,6 +66,18 @@ zstyle ':completion:*' menu select
 # ====================
 # HISTORY
 # ====================
+# Enable fuzzy matching (substrings, typos, and partial words anywhere in the command/path)
+zstyle ':completion:*' matcher-list \
+  'm:{a-zA-Z}={A-Za-z}' \
+  'l:|=* r:|[._-]=* r:|=*'
+
+# Show 16 visible rows at a time
+zstyle ':autocomplete:*' list-lines 16
+
+# Show completions immediately as you type (without waiting for Tab)
+zstyle ':autocomplete:*' min-input 1
+zstyle ':autocomplete:*' delay 0.05
+
 # Prevent duplicates in history
 setopt HIST_EXPIRE_DUPS_FIRST
 setopt HIST_IGNORE_DUPS
