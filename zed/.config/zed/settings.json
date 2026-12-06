@@ -7,17 +7,29 @@
 // custom settings, run `zed: open default settings` from the
 // command palette
 {
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
   "features": {
-    "inline_completion_provider": "none"
+    "edit_prediction_provider": "none"
   },
   "git": {
     "inline_blame": {
       "enabled": false
     }
   },
-  "assistant": {
-    "enabled": false,
-    "version": "2"
+  "agent": {
+    "dock": "right",
+    "enabled": false
   },
   "autosave": "on_focus_change",
   "telemetry": {
@@ -29,6 +41,6 @@
   "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "Andromeda"
+    "dark": "One Dark"
   }
 }
