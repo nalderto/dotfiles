@@ -31,13 +31,13 @@ output * bg $wallpaper fill
 set $locker swaylock -f -i $wallpaper
 
 ### Idle configuration
- exec swayidle -w \
+exec swayidle -w \
           timeout 300 $locker \
           timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
           before-sleep $locker
 
 ### Require password when opening laptop lid
- bindswitch --reload --locked lid:on exec $locker 
+bindswitch --reload --locked lid:on exec $locker 
 
 #
 # This will lock your screen after 300 seconds of inactivity, then turn off
@@ -215,14 +215,20 @@ bindsym XF86Search exec $menu
 #
 # Screenshot menu 
 #
-    set $mode_screenshot Screenshot (w) Whole Screen, (s) Select Part of Screen
+    set $mode_screenshot Screenshot: (s) copy area, (w) copy whole, (S) save area, (W) save whole
     mode "$mode_screenshot" {
-        bindsym w exec grim ~/Pictures/Screenshots/`date +"%H:%M:%S-%Y-%m-%d"`.png, mode "default"
-        bindsym s exec slurp | grim -g - ~/Pictures/Screenshots/`date +"%H:%M:%S-%Y-%m-%d"`.png, mode "default"
+    	# Copy selection straight to the clipboard instead of saving
+    	bindsym s exec sh -c 'slurp | grim -g - - | wl-copy', mode "default"
+    	# Copy the whole screen
+    	bindsym w exec sh -c 'grim - | wl-copy', mode "default"
+    	# Save selected area to file
+	bindsym Shift+s exec sh -c 'mkdir -p ~/Pictures/Screenshots && slurp | grim -g - ~/Pictures/Screenshots/"$(date +%Y%m%d-%H%M%S)".png', mode "default"
+    	# Save whole screen to file
+    	bindsym Shift+w exec sh -c 'mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/"$(date +%Y%m%d-%H%M%S)".png', mode "default"
 
-        # back to normal: Enter or Escape
-        bindsym Return mode "default"
-        bindsym Escape mode "default"
+	# Back to normal: Enter or Escape
+    	bindsym Return mode "default"
+    	bindsym Escape mode "default"
     }
 
     bindsym Print mode "$mode_screenshot"
