@@ -2,18 +2,6 @@
 # PLUGINS
 # ====================
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# Powerlevel10k Prompt
-source $ZDOTDIR/plugins/p10k/powerlevel10k.zsh-theme
-# To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
-[[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
-
 # Autosuggestions
 source $ZDOTDIR/plugins/autosuggestions/zsh-autosuggestions.zsh
 ZSH_AUTOSUGGEST_HISTORY_IGNORE="(cd *|vim *|nvim *|vi *|git add*|git commit -m*)"
@@ -24,11 +12,23 @@ ZSH_SELECT_WITH_LF_DIR_BIND="^O"
 ZSH_SELECT_WITH_LF_FILE_BIND="^F"
 source $ZDOTDIR/plugins/lf/zsh-select-with-lf.plugin.zsh
 
+# Syntax Highlighting
+# Must be loaded before autocomplete
+source $ZDOTDIR/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+
 # Autocomplete
 source $ZDOTDIR/plugins/autocomplete/zsh-autocomplete.plugin.zsh
 
-# Syntax Highlighting
-source $ZDOTDIR/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+# Enable Powerlevel10k instant prompt
+# It should be the last plugin loaded
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# Powerlevel10k Prompt
+source $ZDOTDIR/plugins/p10k/powerlevel10k.zsh-theme
+# To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
+[[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
 
 
 # ====================
