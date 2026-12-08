@@ -16,7 +16,7 @@ set $term alacritty
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
 #set $menu dmenu_path | dmenu | xargs swaymsg exec --
-set $menu fuzzel --font CaskaydiaMono Nerd Font Mono:style=Bold:size=18 | xargs swaymsg exec -- 
+set $menu fuzzel --font CaskaydiaMono Nerd Font Mono:style=Bold:size=18 | xargs swaymsg exec --
 
 # Your preferred web browser
 set $web firefox
@@ -32,142 +32,140 @@ set $locker swaylock -f -i $wallpaper
 
 ### Idle configuration
 exec swayidle -w \
-          timeout 300 $locker \
-          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-          before-sleep $locker
+         timeout 300 $locker \
+         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+         before-sleep $locker
 
 ### Require password when opening laptop lid
-bindswitch --reload --locked lid:on exec $locker 
+bindswitch --reload --locked lid:on exec $locker
 
-#
 # This will lock your screen after 300 seconds of inactivity, then turn off
 # your displays after another 300 seconds, and turn your screens back on when
 # resumed. It will also lock your screen before your computer goes to sleep.
 
 ### Input configuration:
-    # Touchpad Configuration
-    input type:touchpad {
-        dwt enabled
+# Touchpad Configuration
+input type:touchpad {
+    dwt enabled
         tap enabled
         natural_scroll enabled
         middle_emulation enabled
-    }
+}
 
 ### Key bindings
 #
 # Basics:
 #
-    # Start a terminal
-    bindsym $mod+Return exec $term
+# Start a terminal
+bindsym $mod+Return exec $term
 
-    # Kill focused window
-    bindsym $mod+Shift+q kill
+# Kill focused window
+bindsym $mod+Shift+q kill
 
-    # Start your launcher
-    bindsym $mod+space exec $menu
+# Start your launcher
+bindsym $mod+space exec $menu
 
-    bindsym $mod+d exec $web
+bindsym $mod+d exec $web
 
-    # Drag floating windows by holding down $mod and left mouse button.
-    # Resize them with right mouse button + $mod.
-    # Despite the name, also works for non-floating windows.
-    # Change normal to inverse to use left mouse button for resizing and right
-    # mouse button for dragging.
-    floating_modifier $mod normal
+# Drag floating windows by holding down $mod and left mouse button.
+# Resize them with right mouse button + $mod.
+# Despite the name, also works for non-floating windows.
+# Change normal to inverse to use left mouse button for resizing and right
+# mouse button for dragging.
+floating_modifier $mod normal
 
-    # Reload the configuration file
-    bindsym $mod+Shift+c reload
+# Reload the configuration file
+bindsym $mod+Shift+c reload
 
-    # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+# Exit sway (logs you out of your Wayland session)
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 #
 # Moving around:
 #
-    # Move your focus around
-    bindsym $mod+$left focus left
-    bindsym $mod+$down focus down
-    bindsym $mod+$up focus up
-    bindsym $mod+$right focus right
-    # Or use $mod+[up|down|left|right]
-    bindsym $mod+Left focus left
-    bindsym $mod+Down focus down
-    bindsym $mod+Up focus up
-    bindsym $mod+Right focus right
+# Move your focus around
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+# Or use $mod+[up|down|left|right]
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
 
-    # Move the focused window with the same, but add Shift
-    bindsym $mod+Shift+$left move left
-    bindsym $mod+Shift+$down move down
-    bindsym $mod+Shift+$up move up
-    bindsym $mod+Shift+$right move right
-    # Ditto, with arrow keys
-    bindsym $mod+Shift+Left move left
-    bindsym $mod+Shift+Down move down
-    bindsym $mod+Shift+Up move up
-    bindsym $mod+Shift+Right move right
+# Move the focused window with the same, but add Shift
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+# Ditto, with arrow keys
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
 #
 # Workspaces:
 #
-    # Switch to workspace
-    bindsym $mod+1 workspace number 1
-    bindsym $mod+2 workspace number 2
-    bindsym $mod+3 workspace number 3
-    bindsym $mod+4 workspace number 4
-    bindsym $mod+5 workspace number 5
-    bindsym $mod+6 workspace number 6
-    bindsym $mod+7 workspace number 7
-    bindsym $mod+8 workspace number 8
-    bindsym $mod+9 workspace number 9
-    bindsym $mod+0 workspace number 10
-    # Move focused container to workspace
-    bindsym $mod+Shift+1 move container to workspace number 1
-    bindsym $mod+Shift+2 move container to workspace number 2
-    bindsym $mod+Shift+3 move container to workspace number 3
-    bindsym $mod+Shift+4 move container to workspace number 4
-    bindsym $mod+Shift+5 move container to workspace number 5
-    bindsym $mod+Shift+6 move container to workspace number 6
-    bindsym $mod+Shift+7 move container to workspace number 7
-    bindsym $mod+Shift+8 move container to workspace number 8
-    bindsym $mod+Shift+9 move container to workspace number 9
-    bindsym $mod+Shift+0 move container to workspace number 10
-    # Note: workspaces can have any name you want, not just numbers.
-    # We just use 1-10 as the default.
+# Switch to workspace
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+# Note: workspaces can have any name you want, not just numbers.
+# We just use 1-10 as the default.
 #
-# Layout stuff:
+# Layout:
 #
-    # You can "split" the current object of your focus with
-    # $mod+b or $mod+v, for horizontal and vertical splits
-    # respectively.
-    bindsym $mod+b splith
-    bindsym $mod+v splitv
+# You can "split" the current object of your focus with
+# $mod+b or $mod+v, for horizontal and vertical splits respectively.
+bindsym $mod+b splith
+bindsym $mod+v splitv
 
-    # Switch the current container between different layout styles
-    bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
-    bindsym $mod+e layout toggle split
+# Switch the current container between different layout styles
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
 
-    # Make the current focus fullscreen
-    bindsym $mod+f fullscreen
+# Make the current focus fullscreen
+bindsym $mod+f fullscreen
 
-    # Toggle the current focus between tiling and floating mode
-    bindsym $mod+Shift+space floating toggle
+# Toggle the current focus between tiling and floating mode
+bindsym $mod+Shift+space floating toggle
 
-    # Swap focus between the tiling area and the floating area
-    bindsym $mod+t focus mode_toggle
+# Swap focus between the tiling area and the floating area
+bindsym $mod+t focus mode_toggle
 
-    # Move focus to the parent container
-    bindsym $mod+a focus parent
+# Move focus to the parent container
+bindsym $mod+a focus parent
 #
 # Scratchpad:
 #
-    # Sway has a "scratchpad", which is a bag of holding for windows.
-    # You can send windows there and get them back later.
+# Sway has a "scratchpad", which is a bag of holding for windows.
+# You can send windows there and get them back later.
 
-    # Move the currently focused window to the scratchpad
-    bindsym $mod+Shift+minus move scratchpad
+# Move the currently focused window to the scratchpad
+bindsym $mod+Shift+minus move scratchpad
 
-    # Show the next scratchpad window or hide the focused scratchpad window.
-    # If there are multiple scratchpad windows, this command cycles through them.
-    bindsym $mod+minus scratchpad show
+# Show the next scratchpad window or hide the focused scratchpad window.
+# If there are multiple scratchpad windows, this command cycles through them.
+bindsym $mod+minus scratchpad show
 #
 # Resizing containers:
 #
@@ -213,50 +211,50 @@ bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym XF86Search exec $menu
 
 #
-# Screenshot menu 
+# Screenshot menu
 #
-    set $mode_screenshot Screenshot: (s) copy area, (w) copy whole, (S) save area, (W) save whole
-    mode "$mode_screenshot" {
-    	# Copy selection straight to the clipboard instead of saving
-    	bindsym s exec sh -c 'slurp | grim -g - - | wl-copy', mode "default"
-    	# Copy the whole screen
-    	bindsym w exec sh -c 'grim - | wl-copy', mode "default"
-    	# Save selected area to file
-	bindsym Shift+s exec sh -c 'mkdir -p ~/Pictures/Screenshots && slurp | grim -g - ~/Pictures/Screenshots/"$(date +%Y%m%d-%H%M%S)".png', mode "default"
-    	# Save whole screen to file
-    	bindsym Shift+w exec sh -c 'mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/"$(date +%Y%m%d-%H%M%S)".png', mode "default"
+set $mode_screenshot Screenshot: (s) copy area, (w) copy whole, (S) save area, (W) save whole
+mode "$mode_screenshot" {
+    # Copy selection straight to the clipboard instead of saving
+    bindsym s exec sh -c 'slurp | grim -g - - | wl-copy', mode "default"
+    # Copy the whole screen
+    bindsym w exec sh -c 'grim - | wl-copy', mode "default"
+    # Save selected area to file
+    bindsym Shift+s exec sh -c 'mkdir -p ~/Pictures/Screenshots && slurp | grim -g - ~/Pictures/Screenshots/"$(date +%Y%m%d-%H%M%S)".png', mode "default"
+    # Save whole screen to file
+    bindsym Shift+w exec sh -c 'mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/"$(date +%Y%m%d-%H%M%S)".png', mode "default"
 
-	# Back to normal: Enter or Escape
-    	bindsym Return mode "default"
-    	bindsym Escape mode "default"
-    }
+    # Back to normal: Enter or Escape
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
 
-    bindsym Print mode "$mode_screenshot"
+bindsym Print mode "$mode_screenshot"
 
 #
-# Shutdown/Logout menu 
+# Shutdown/Logout menu
 #
-    set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (p) shutdown
-    mode "$mode_system" {
-        bindsym l exec $locker, mode "default"
-        bindsym e exec swaymsg exit, mode "default"
-        bindsym s exec $locker && systemctl suspend, mode "default"
-        bindsym h exec $locker && systemctl hibernate, mode "default"
-        bindsym r exec systemctl reboot, mode "default"
-        bindsym p exec systemctl poweroff -i, mode "default"
+set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (p) shutdown
+mode "$mode_system" {
+    bindsym l exec $locker, mode "default"
+    bindsym e exec swaymsg exit, mode "default"
+    bindsym s exec $locker && systemctl suspend, mode "default"
+    bindsym h exec $locker && systemctl hibernate, mode "default"
+    bindsym r exec systemctl reboot, mode "default"
+    bindsym p exec systemctl poweroff -i, mode "default"
 
-        # back to normal: Enter or Escape
-        bindsym Return mode "default"
-        bindsym Escape mode "default"
-    }
+    # back to normal: Enter or Escape
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
 
-    bindsym $mod+Shift+p mode "$mode_system"
+bindsym $mod+Shift+p mode "$mode_system"
 
 #
 # Status Bar:
 #
 # Read `man 5 sway-bar` for more information about this section.
-bar { 
+bar {
     position top
 
     # When the status_command prints a new line to stdout, swaybar updates.
@@ -269,7 +267,7 @@ bar {
 #
 # Hide title bar
 default_border none
-titlebar_border_thickness 0                                                     
+titlebar_border_thickness 0
 titlebar_padding 0
 
 include /etc/sway/config.d/*
