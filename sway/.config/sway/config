@@ -2,26 +2,24 @@
 
 ### Variables
 #
-# Logo key. Use Mod1 for Alt.
+# Logo key.
 set $mod Mod4
 # Home row direction keys, like vim
 set $left h
 set $down j
 set $up k
 set $right l
-# Your preferred terminal emulator
+# Terminal emulator
 set $term alacritty
 
-# Your preferred application launcher
-# Note: pass the final command to swaymsg so that the resulting window can be opened
-# on the original workspace that the command was run on.
-#set $menu dmenu_path | dmenu | xargs swaymsg exec --
-set $menu fuzzel --font CaskaydiaMono Nerd Font Mono:style=Bold:size=18 | xargs swaymsg exec --
+# Application launcher
+# Fuzzel is configured via fuzzel.ini
+set $menu fuzzel
 
-# Your preferred web browser
+# Web browser
 set $web firefox
 
-# Your wallpaper
+# Wallpaper
 set $wallpaper /usr/share/backgrounds/gnome/map-d.svg
 
 ### Output configuration
@@ -32,9 +30,9 @@ set $locker swaylock -f -i $wallpaper
 
 ### Idle configuration
 exec swayidle -w \
-         timeout 300 $locker \
+         timeout 300 '$locker' \
          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         before-sleep $locker
+         before-sleep '$locker'
 
 ### Require password when opening laptop lid
 bindswitch --reload --locked lid:on exec $locker
