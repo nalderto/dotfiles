@@ -1,12 +1,9 @@
+# Force Emacs keybindings (disable vi mode) before custom bindkeys
+bindkey -e
+
 # ====================
 # PLUGINS
 # ====================
-
-# Enable Powerlevel10k instant prompt
-# It should be the first plugin loaded
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
 
 # Autosuggestions
 source $ZDOTDIR/plugins/autosuggestions/zsh-autosuggestions.zsh
@@ -24,6 +21,11 @@ source $ZDOTDIR/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin
 
 # Autocomplete
 source $ZDOTDIR/plugins/autocomplete/zsh-autocomplete.plugin.zsh
+
+# Enable Powerlevel10k instant prompt
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
 
 # Powerlevel10k Prompt
 source $ZDOTDIR/plugins/p10k/powerlevel10k.zsh-theme
@@ -90,9 +92,6 @@ setopt HIST_SAVE_NO_DUPS
 # ====================
 # KEYBINDS
 # ====================
-# Force Emacs keybindings (disable vi mode) before custom bindkeys
-bindkey -e
-
 # Make Tab go straight to the menu and cycle there
 bindkey '\t' menu-select "$terminfo[kcbt]" menu-select
 bindkey -M menuselect '\t' menu-complete "$terminfo[kcbt]" reverse-menu-complete
