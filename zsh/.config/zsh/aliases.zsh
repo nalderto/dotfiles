@@ -18,7 +18,7 @@ alias l='ls -l'
 alias la='ls -A'
 
 # grep
-alias grep="grep -P -i --color=auto"
+alias grep="grep --color=auto"
 
 # pacman
 alias paci='sudo pacman -S'               # install
