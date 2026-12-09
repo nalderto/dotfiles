@@ -10,10 +10,6 @@
 	path = zsh/.config/zsh/plugins/autocomplete
 	url = https://github.com/marlonrichert/zsh-autocomplete.git
 	shallow = true
-[submodule "zsh/.config/zsh/plugins/pure"]
-	path = zsh/.config/zsh/plugins/pure
-	url = https://github.com/sindresorhus/pure.git
-	shallow = true
 [submodule "zsh/.config/zsh/plugins/autosuggestions"]
 	path = zsh/.config/zsh/plugins/autosuggestions
 	url = https://github.com/zsh-users/zsh-autosuggestions
