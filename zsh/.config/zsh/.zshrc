@@ -2,6 +2,12 @@
 # PLUGINS
 # ====================
 
+# Enable Powerlevel10k instant prompt
+# It should be the first plugin loaded
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 # Autosuggestions
 source $ZDOTDIR/plugins/autosuggestions/zsh-autosuggestions.zsh
 ZSH_AUTOSUGGEST_HISTORY_IGNORE="(cd *|vim *|nvim *|vi *|git add*|git commit -m*)"
@@ -18,12 +24,6 @@ source $ZDOTDIR/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin
 
 # Autocomplete
 source $ZDOTDIR/plugins/autocomplete/zsh-autocomplete.plugin.zsh
-
-# Enable Powerlevel10k instant prompt
-# It should be the last plugin loaded
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
 
 # Powerlevel10k Prompt
 source $ZDOTDIR/plugins/p10k/powerlevel10k.zsh-theme
