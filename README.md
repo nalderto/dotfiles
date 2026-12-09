@@ -9,17 +9,24 @@
 ```bash
 git clone --recurse-submodules https://github.com/nalderto/dotfiles.git ~/.dotfiles
 ```
+
 ### Select packages to `stow`
-For example, if you want to create symbolic links for `nvim`, `tmux`, and `zsh`, use the following command
+Run Stow from `~/.dotfiles`. For example, if you want to create symbolic links for `nvim`, `tmux`, and `zsh`, use the following command
 
 ```bash
 stow nvim tmux zsh
 ```
 
+## Updating
+```bash
+cd ~/.dotfiles
+git pull
+git submodule update --init recursive
+```
+
 ## Removal
-To remove symbolic links for a particular package, run the following command (changing `nvim` with the package you wish to remove):
+To remove symbolic links for a particular package, run the following command from `~/.dotfile` (changing `nvim` with the package you wish to remove):
 
 ```bash
 stow -D nvim
 ```
-
