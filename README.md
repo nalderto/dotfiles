@@ -21,7 +21,9 @@ stow nvim tmux zsh
 ```bash
 cd ~/.dotfiles
 git pull
+git submodule sync --recursive
 git submodule update --init --recursive --remote
+
 ```
 
 ## Removal
